@@ -18,7 +18,7 @@ airProperties
 
 fuelProperties
 {
-    calorific 42e6;
+    calorific 43e6;
 }
 
 components

@@ -188,7 +188,7 @@ def generate_data_section(config):
     lines.append("\nProprietà dei gas:")
 
     lines.append(
-        f"• Aria in ingresso: cp = {air.get('cp', 1004)} J/kgK, "
+        f"• Aria in ingresso: cp = {air.get('cp', 1004.7)} J/kgK, "
         f"γ = {air.get('gamma', 1.4)}"
     )
 
@@ -208,7 +208,7 @@ def generate_data_section(config):
     # -------------------
     fuel = config.get("fuelProperties", {})
     lines.append(
-        f"\nPotere calorifico del combustibile:\t\tLHV = {fuel.get('calorific', 42e6)} J/kg"
+        f"\nPotere calorifico del combustibile:\t\tLHV = {fuel.get('calorific', 43e6)} J/kg"
     )
 
     return "\n".join(lines)

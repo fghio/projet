@@ -1,9 +1,9 @@
 class Air:
     def __init__(
         self, 
-        cp = 1004,
+        cp = 1004.7,
         gamma=1.4, 
-        R=287.0,
+        R=287.05,
         density=1.225,
         temperature=293.15,
         pressure=101325

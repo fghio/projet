@@ -12,7 +12,7 @@ Still missing:
 
 Fuel:
     fuelProperties { calorific 43e6; }   lower heating value in J/kg
-  Optional: if the block is missing the heating value is 42e6 J/kg. The same value is
+  Optional: if the block is missing the heating value is 43e6 J/kg. The same value is
   used by the main combustor and the afterburner, and by ProJet Off-Design.
 
 Rockets (endoreactors):

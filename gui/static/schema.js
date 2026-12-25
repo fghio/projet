@@ -145,15 +145,15 @@ const GROUPS = {
     title: 'Gas & fuel properties', color: '#64748b', closed: true,
     fields: [
       { subhead: 'Air' },
-      F(['airProperties', 'cp'], 'Specific heat', 'cp,a', 'J/kgK', { step: 1, def: 1004 }),
+      F(['airProperties', 'cp'], 'Specific heat', 'cp,a', 'J/kgK', { step: 0.1, def: 1004.7 }),
       F(['airProperties', 'gamma'], 'Heat capacity ratio', 'γa', '–', { step: 0.01, def: 1.4 }),
-      F(['airProperties', 'R'], 'Gas constant', 'Ra', 'J/kgK', { step: 0.1, def: 287 }),
+      F(['airProperties', 'R'], 'Gas constant', 'Ra', 'J/kgK', { step: 0.01, def: 287.05 }),
       { subhead: 'Combustion gas' },
       F(['hotGasProperties', 'cp'], 'Specific heat', 'cp,g', 'J/kgK', { step: 1, def: 1155 }),
       F(['hotGasProperties', 'gamma'], 'Heat capacity ratio', 'γg', '–', { step: 0.01, def: 1.33 }),
       F(['hotGasProperties', 'R'], 'Gas constant', 'Rg', 'J/kgK', { step: 0.1, def: 286.58 }),
       { subhead: 'Fuel' },
-      F(['fuelProperties', 'calorific'], 'Lower heating value', 'LHV', 'MJ/kg', { step: 0.5, scale: 1e6, def: 42e6 }),
+      F(['fuelProperties', 'calorific'], 'Lower heating value', 'LHV', 'MJ/kg', { step: 0.5, scale: 1e6, def: 43e6 }),
     ],
   },
 

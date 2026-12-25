@@ -53,7 +53,7 @@ OPTIONAL_COMPONENTS = {
 
 # solver defaults (src/fluids)
 GAS_DEFAULTS = {
-    "airProperties": {"cp": 1004, "gamma": 1.4, "R": 287.0},
+    "airProperties": {"cp": 1004.7, "gamma": 1.4, "R": 287.05},
     "hotGasProperties": {"cp": 1155, "gamma": 1.33, "R": 286.58},
     "postcombustionProperties": {"cp": 1155, "gamma": 1.33, "R": 286.58},
 }
@@ -315,7 +315,7 @@ def _heat_addition(issues, config, name, t_max_warn):
     label = COMPONENT_NAMES[name]
     hot = {**GAS_DEFAULTS["hotGasProperties" if name == "combustor" else "postcombustionProperties"],
            **config.get("hotGasProperties" if name == "combustor" else "postcombustionProperties", {})}
-    lhv = config.get("fuelProperties", {}).get("calorific", 42e6)
+    lhv = config.get("fuelProperties", {}).get("calorific", 43e6)
     eta = block.get("efficiency", 1.0)
 
     has_T, has_f = "outlet_temperature" in block, "fuel_ratio" in block
