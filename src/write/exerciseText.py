@@ -1,8 +1,23 @@
 
+import re
+
 ROCKET_TYPES = ["idealRocket", "solidRocket", "endBurner"]
 
 
+def italian_decimals(text):
+    """decimal comma, as in Italian: 0.85 -> 0,85 (only between digits)"""
+    return re.sub(r"(?<=\d)\.(?=\d)", ",", text)
+
+
 def generate_exercise_text(config):
+    return italian_decimals(_exercise_text(config))
+
+
+def generate_data_section(config):
+    return italian_decimals(_data_section(config))
+
+
+def _exercise_text(config):
 
     engine = config["engineType"]
     if engine in ROCKET_TYPES:
@@ -16,7 +31,7 @@ def generate_exercise_text(config):
     is_mixed = engine == "turbofan_AF"
 
     engine_name = {
-        "turbojet": "turbojet",
+        "turbojet": "turbogetto",
         "turbofan_SF": "turbofan a flussi separati",
         "turbofan_AF": "turbofan a flussi associati",
         "turboprop": "turboelica"
@@ -55,10 +70,11 @@ def generate_exercise_text(config):
         "nelle condizioni operative assegnate"
     )
 
-    altitude = config.get("flightConditions", {}).get("altitude_km", "—")
+    altitude = config.get("flightConditions", {}).get("altitude_km")
+    altitude_text = f" alla quota di {altitude} km" if altitude is not None else ""
 
     text = f"""
-Un velivolo equipaggiato con un {engine_name}{postcomb_text} è in volo alla quota di {altitude} km
+Un velivolo equipaggiato con un {engine_name}{postcomb_text} è in volo{altitude_text}
 (temperatura e pressione statica dell’aria sono rispettivamente {air['temperature']} K e
 {air['pressure']} Pa; la densità è pari a {air['density']} kg/m³).
 Il velivolo si trova a volare in regime subsonico (Mach = {intake['mach']}).
@@ -73,7 +89,7 @@ combustibile elaborate,{bpr_text} e le prestazioni del motore {perf_text} {condi
 
 
 
-def generate_data_section(config):
+def _data_section(config):
 
     lines = []
 
@@ -208,7 +224,7 @@ def generate_data_section(config):
     # -------------------
     fuel = config.get("fuelProperties", {})
     lines.append(
-        f"\nPotere calorifico del combustibile:\t\tLHV = {fuel.get('calorific', 43e6)} J/kg"
+        f"\nPotere calorifico del combustibile:\t\tLHV = {fuel.get('calorific', 43e6) / 1e6:g} MJ/kg"
     )
 
     return "\n".join(lines)

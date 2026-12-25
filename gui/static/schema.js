@@ -162,7 +162,7 @@ const GROUPS = {
     title: 'Ambient', color: '#0ea5e9',
     fields: [
       F(['flightConditions', 'altitude_km'], 'Altitude', 'z', 'km', { step: 0.5, isa: 'rocket', sweep: false, blank: true,
-        help: 'Used for the exam text; press ISA to fill pₐ (0–20 km)' }),
+        help: 'Used for the exam text; press ISA to fill pₐ (0–86 km)' }),
       F(['ambientProperties', 'pressure'], 'Ambient pressure', 'pₐ', 'kPa', { step: 1, min: 0, scale: 1e3, def: 0,
         help: '0 = vacuum' }),
     ],

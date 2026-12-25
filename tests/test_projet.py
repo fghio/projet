@@ -841,7 +841,7 @@ def variants():
 @pytest.mark.parametrize("name, cfg", list(variants()), ids=[v[0] for v in variants()])
 def test_exam_text_for_every_variant(name, cfg):
     text, data = generate_exercise_text(cfg), generate_data_section(cfg)
-    assert str(cfg["components"]["intake"]["mach"]) in text
+    assert str(cfg["components"]["intake"]["mach"]).replace(".", ",") in text
     assert "Rendimenti" in data
     assert ("post-combustore" in text) == ("postCombustor" in cfg["components"])
 
@@ -945,7 +945,12 @@ def test_api_isa(client):
     st = client.get("/api/isa?altitude_km=15").get_json()
     assert math.isclose(st["temperature"], 216.65) and math.isclose(st["pressure"], 12045, rel_tol=2e-3)
     assert client.get("/api/isa?altitude_km=abc").status_code == 400
-    assert client.get("/api/isa?altitude_km=30").status_code == 400
+    # ISA 1976 at geopotential altitude: 30 km 1171.9 Pa, 226.65 K; 50 km 75.94 Pa, 270.65 K
+    up = client.get("/api/isa?altitude_km=30").get_json()
+    assert math.isclose(up["temperature"], 226.65, abs_tol=1e-6) and math.isclose(up["pressure"], 1171.9, rel_tol=1e-3)
+    hi = client.get("/api/isa?altitude_km=50").get_json()
+    assert math.isclose(hi["temperature"], 270.65, abs_tol=1e-6) and math.isclose(hi["pressure"], 75.94, rel_tol=1e-3)
+    assert client.get("/api/isa?altitude_km=90").status_code == 400
 
 
 def test_api_entropy_consistent_with_station_states(client):

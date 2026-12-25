@@ -252,19 +252,30 @@ def config_to_input(config):
 
 
 # ---------------------------------------------------------------------------
-# ISA atmosphere (troposphere + lower stratosphere)
+# ISA atmosphere (1976 standard, up to 86 km; altitude taken as geopotential, as in the book:
+# 216.65 K at 11 km)
 # ---------------------------------------------------------------------------
+ISA_LAYERS = [  # (base altitude [m], lapse rate [K/m])
+    (0.0, -0.0065), (11000.0, 0.0), (20000.0, 0.0010), (32000.0, 0.0028),
+    (47000.0, 0.0), (51000.0, -0.0028), (71000.0, -0.0020),
+]
+ISA_TOP = 86000.0
+
+
 def isa(altitude_m):
-    g, R, T0, p0, L = 9.80665, 287.05, 288.15, 101325.0, 0.0065
-    h_trop = 11000.0
-    if altitude_m <= h_trop:
-        T = T0 - L * altitude_m
-        p = p0 * (T / T0) ** (g / (L * R))
-    else:
-        T11 = T0 - L * h_trop
-        p11 = p0 * (T11 / T0) ** (g / (L * R))
-        T = T11
-        p = p11 * math.exp(-g * (altitude_m - h_trop) / (R * T11))
+    g, R = 9.80665, 287.05
+    T, p = 288.15, 101325.0
+    for i, (h_base, L) in enumerate(ISA_LAYERS):
+        h_top = ISA_LAYERS[i + 1][0] if i + 1 < len(ISA_LAYERS) else float("inf")
+        dh = min(altitude_m, h_top) - h_base
+        if L == 0.0:
+            p *= math.exp(-g * dh / (R * T))
+        else:
+            T_new = T + L * dh
+            p *= (T_new / T) ** (-g / (L * R))
+            T = T_new
+        if altitude_m <= h_top:
+            break
     return {"temperature": T, "pressure": p, "density": p / (R * T)}
 
 
@@ -452,6 +463,6 @@ def api_isa():
         altitude_km = float(request.args.get("altitude_km", 0))
     except ValueError:
         return jsonify({"error": "invalid altitude"}), 400
-    if not 0 <= altitude_km <= 20:
-        return jsonify({"error": "the ISA model is valid between 0 and 20 km"}), 400
+    if not 0 <= altitude_km <= ISA_TOP / 1000.0:
+        return jsonify({"error": "the ISA model is valid between 0 and 86 km"}), 400
     return jsonify(isa(altitude_km * 1000.0))

@@ -329,7 +329,7 @@ def test_very_high_pressure_is_warned():
 def test_exam_text(changes):
     cfg = variant(**changes)
     text, data = generate_exercise_text(cfg), generate_data_section(cfg)
-    assert "BATES" in text and "a = 3.54" in data
+    assert "BATES" in text and "a = 3,54" in data
     assert ("inibite" in text) == bool(cfg["components"]["grain"].get("inhibited_ends"))
 
 
